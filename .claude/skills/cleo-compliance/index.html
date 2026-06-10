@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>skills_library — The open-source compliance skills library for AI agents | Cleo Labs</title>
+<meta name="description" content="40+ open-source compliance skills for Claude Code. The most complete compliance skills library for AI agents. Know exactly what you need to sell your product in any market.">
+<link rel="canonical" href="https://cleo-labs-ia.github.io/skills_library/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compliance Product Guidance — Open-source compliance skills for AI agents">
+<meta property="og:description" content="40+ production-grade compliance skills for Claude Code. Know exactly what you need to sell your product in any market.">
+<meta property="og:image" content="https://cleo-labs-ia.github.io/skills_library/og-image.png">
+<meta property="og:url" content="https://cleo-labs-ia.github.io/skills_library/">
+<meta property="og:site_name" content="Cleo Labs">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compliance Product Guidance">
+<meta name="twitter:description" content="Open-source compliance skills for AI agents. Sell your product in any market.">
+<meta name="twitter:image" content="https://cleo-labs-ia.github.io/skills_library/og-image.png">
+
+<!-- Schema.org structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Compliance Product Guidance",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Cross-platform (Claude Code)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Cleo Labs", "url": "https://cleolabs.co" },
+  "description": "40+ production-grade compliance skills for AI coding agents covering global product compliance.",
+  "url": "https://github.com/Cleo-Labs-IA/skills_library",
+  "softwareVersion": "3.0",
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --c-blue: #0008CF;
+  --c-blue-hover: #0006A8;
+  --c-blue-light: rgba(0, 8, 207, 0.06);
+  --c-blue-medium: rgba(0, 8, 207, 0.12);
+  --c-ink: #1A1A1A;
+  --c-ink-hover: #333333;
+  --c-white: #FFFFFF;
+  --c-surface: #F9F8F6;
+  --c-card: #F0EFEC;
+  --c-border: rgba(0, 0, 0, 0.08);
+  --c-border-hover: rgba(0, 0, 0, 0.15);
+  --c-text: rgba(0, 0, 0, 0.87);
+  --c-text-2: rgba(0, 0, 0, 0.62);
+  --c-text-3: rgba(0, 0, 0, 0.45);
+  --c-mint: #6EC9A0;
+  --c-coral: #F07060;
+  --c-jaune: #F5C800;
+  --c-violet: #7B3FA0;
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 9999px;
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
+  --s-64: 64px;
+  --s-96: 96px;
+  --s-128: 128px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.06);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.08);
+  --glass-bg: rgba(255,255,255,0.55);
+  --glass-blur: saturate(180%) blur(28px);
+  --glass-border: 0.5px solid rgba(255,255,255,0.65);
+  --ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-apple: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-normal: 250ms;
+  --dur-reveal: 800ms;
+  --font: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Fira Code', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--c-surface);
+  color: var(--c-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* TYPOGRAPHY */
+.t-display {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--c-ink);
+}
+
+.t-h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--c-ink);
+}
+
+.t-h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+}
+
+.t-h3 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--c-ink);
+}
+
+.t-body {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--c-text-2);
+}
+
+.t-caption {
+  font-size: 0.8125rem;
+  color: var(--c-text-3);
+}
+
+.t-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-text-3);
+}
+
+/* LAYOUT */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--s-24);
+}
+
+/* GRADIENT CANVASES */
+.gc-peach {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(240, 112, 96, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(245, 200, 0, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 80%, rgba(110, 201, 160, 0.05) 0%, transparent 60%),
+    var(--c-card);
+}
+
+.gc-blue {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 8, 207, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 70%, rgba(110, 201, 160, 0.05) 0%, transparent 50%),
+    var(--c-card);
+}
+
+.gc-mint {
+  background:
+    radial-gradient(ellipse 70% 50% at 60% 40%, rgba(110, 201, 160, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 30% 60%, rgba(0, 8, 207, 0.05) 0%, transparent 50%),
+    var(--c-card);
+}
+
+.gc-warm {
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 50%, rgba(240, 112, 96, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 70% 60%, rgba(245, 200, 0, 0.05) 0%, transparent 50%),
+    var(--c-card);
+}
+
+/* CARDS */
+.card-warm {
+  background: var(--c-card);
+  border-radius: var(--r-md);
+  padding: var(--s-32);
+}
+
+.card-white {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: var(--s-32);
+  transition: border-color var(--dur-normal) var(--ease-apple),
+              box-shadow var(--dur-normal) var(--ease-apple),
+              transform var(--dur-normal) var(--ease-apple);
+}
+
+.card-white:hover {
+  border-color: var(--c-border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card-glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--r-md);
+  padding: var(--s-24) var(--s-32);
+  box-shadow: var(--shadow-sm);
+}
+
+/* BUTTONS */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-12) var(--s-32);
+  background: var(--c-ink);
+  color: var(--c-white);
+  border-radius: var(--r-pill);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-apple),
+              transform var(--dur-fast) var(--ease-apple);
+}
+
+.btn-primary:hover {
+  background: var(--c-ink-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-12) var(--s-32);
+  background: transparent;
+  color: var(--c-ink);
+  border: 2px solid var(--c-ink);
+  border-radius: var(--r-pill);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-apple),
+              transform var(--dur-fast) var(--ease-apple);
+}
+
+.btn-outline:hover {
+  background: rgba(0,0,0,0.04);
+  transform: translateY(-1px);
+}
+
+/* ANIMATIONS */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-reveal) var(--ease-luxury),
+              transform var(--dur-reveal) var(--ease-luxury);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in.d1 { transition-delay: 100ms; }
+.fade-in.d2 { transition-delay: 200ms; }
+.fade-in.d3 { transition-delay: 300ms; }
+.fade-in.d4 { transition-delay: 400ms; }
+.fade-in.d5 { transition-delay: 500ms; }
+.fade-in.d6 { transition-delay: 600ms; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(249, 248, 246, 0.75);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--s-24);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--s-32);
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--c-text-2);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--dur-fast);
+}
+
+.nav-links a:hover {
+  color: var(--c-ink);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-8) var(--s-16);
+  background: var(--c-ink);
+  color: var(--c-white);
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background var(--dur-fast);
+}
+
+.nav-cta:hover {
+  background: var(--c-ink-hover);
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+}
+
+/* SECTION SPACING */
+.section-landing {
+  padding: var(--s-128) 0;
+}
+
+/* HERO */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 64px;
+}
+
+.hero-inner {
+  text-align: center;
+  width: 100%;
+  padding: var(--s-96) 0 var(--s-64);
+}
+
+.hero-title {
+  font-family: var(--font-mono);
+  margin-bottom: var(--s-16);
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  margin: 0 auto var(--s-48);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s-16);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-64);
+}
+
+.hero-stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-16);
+  flex-wrap: wrap;
+}
+
+.stat-glass {
+  text-align: center;
+  min-width: 130px;
+  padding: var(--s-24) var(--s-32);
+}
+
+.stat-glass .stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--c-ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-glass .stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--c-text-3);
+  margin-top: var(--s-4);
+}
+
+/* SECTION 2 - WHAT'S INSIDE */
+.built-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-24);
+  margin-top: var(--s-64);
+  margin-bottom: var(--s-96);
+}
+
+.built-card-icon {
+  font-size: 2rem;
+  margin-bottom: var(--s-16);
+}
+
+.built-card-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--c-ink);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--s-8);
+}
+
+.built-card-desc {
+  font-size: 0.9375rem;
+  color: var(--c-text-2);
+  line-height: 1.6;
+}
+
+/* SKILLS GRID */
+.tier-group {
+  margin-bottom: var(--s-48);
+}
+
+.tier-label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  margin-bottom: var(--s-16);
+}
+
+.tier-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tier-name {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-text-3);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s-12);
+}
+
+.skill-chip {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-left: 3px solid transparent;
+  border-radius: var(--r-sm);
+  padding: var(--s-12) var(--s-16);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.skill-chip:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.skill-chip.border-blue { border-left-color: var(--c-blue); }
+.skill-chip.border-mint { border-left-color: var(--c-mint); }
+.skill-chip.border-coral { border-left-color: var(--c-coral); }
+.skill-chip.border-jaune { border-left-color: var(--c-jaune); }
+.skill-chip.border-violet { border-left-color: var(--c-violet); }
+.skill-chip.border-ink { border-left-color: rgba(26,26,26,0.3); }
+
+.skill-name {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--c-ink);
+  margin-bottom: var(--s-4);
+}
+
+.skill-desc {
+  font-size: 0.75rem;
+  color: var(--c-text-2);
+  line-height: 1.5;
+}
+
+/* SECTION 3 - GROWTH */
+.growth-channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--s-24);
+  margin-top: var(--s-64);
+}
+
+.channel-card {
+  position: relative;
+}
+
+.channel-icon {
+  font-size: 1.75rem;
+  margin-bottom: var(--s-12);
+}
+
+.channel-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin-bottom: var(--s-16);
+}
+
+.channel-points {
+  list-style: none;
+  padding: 0;
+}
+
+.channel-points li {
+  font-size: 0.875rem;
+  color: var(--c-text-2);
+  padding: var(--s-4) 0;
+  padding-left: var(--s-16);
+  position: relative;
+  line-height: 1.6;
+}
+
+.channel-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c-text-3);
+}
+
+.channel-highlight {
+  margin-top: var(--s-16);
+  padding: var(--s-12) var(--s-16);
+  background: var(--c-blue-light);
+  border-radius: var(--r-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--c-blue);
+  line-height: 1.5;
+}
+
+/* SECTION 4 - FUNNEL */
+.funnel-wrapper {
+  margin-top: var(--s-64);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.funnel-step {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 2px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-apple);
+}
+
+.funnel-step:hover {
+  transform: translateX(4px);
+}
+
+.funnel-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-white);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: var(--s-16) var(--s-24);
+  min-height: 72px;
+}
+
+.funnel-content {
+  flex: 1;
+  padding: var(--s-16) var(--s-24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16);
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-left: none;
+}
+
+.funnel-product {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--c-ink);
+}
+
+.funnel-product span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--c-text-3);
+  margin-top: 2px;
+}
+
+.funnel-metric {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--c-text-2);
+  white-space: nowrap;
+}
+
+.funnel-arrow {
+  text-align: center;
+  padding: var(--s-8) 0;
+  color: var(--c-text-3);
+  font-size: 0.75rem;
+}
+
+.funnel-step-1 .funnel-bar { background: var(--c-ink); width: 100%; max-width: 160px; }
+.funnel-step-2 .funnel-bar { background: var(--c-blue); width: 100%; max-width: 140px; }
+.funnel-step-3 .funnel-bar { background: var(--c-mint); width: 100%; max-width: 120px; }
+.funnel-step-4 .funnel-bar { background: var(--c-coral); width: 100%; max-width: 100px; }
+.funnel-step-5 .funnel-bar { background: var(--c-violet); width: 100%; max-width: 80px; }
+
+/* SECTION 5 - EXAMPLES */
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--s-24);
+  margin-top: var(--s-64);
+}
+
+.example-window {
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-12) var(--s-16);
+  background: var(--c-ink);
+}
+
+.window-bar .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red { background: var(--c-coral); }
+.dot-yellow { background: var(--c-jaune); }
+.dot-green { background: var(--c-mint); }
+
+.window-bar .window-title {
+  margin-left: var(--s-8);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.window-body {
+  padding: var(--s-24);
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.window-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--c-mint);
+  margin-bottom: var(--s-16);
+  line-height: 1.6;
+}
+
+.window-prompt .prompt-sign {
+  color: rgba(255,255,255,0.4);
+  margin-right: var(--s-8);
+}
+
+.window-result {
+  list-style: none;
+  padding: 0;
+}
+
+.window-result li {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: var(--s-4) 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-8);
+  line-height: 1.5;
+}
+
+.result-pass { color: var(--c-mint); }
+.result-warn { color: var(--c-jaune); }
+.result-icon { flex-shrink: 0; width: 16px; text-align: center; }
+
+/* SECTION 6 - INSTALL */
+.install-inner {
+  text-align: center;
+}
+
+.install-code {
+  background: var(--c-ink);
+  color: var(--c-mint);
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.5vw, 0.9375rem);
+  padding: var(--s-24) var(--s-48);
+  border-radius: var(--r-md);
+  display: inline-block;
+  margin-top: var(--s-48);
+  margin-bottom: var(--s-16);
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--dur-fast) var(--ease-apple);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.install-code:hover {
+  transform: translateY(-1px);
+}
+
+.install-hint {
+  font-size: 0.8125rem;
+  color: var(--c-text-3);
+  margin-bottom: var(--s-64);
+}
+
+.copied-toast {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-ink);
+  color: var(--c-white);
+  padding: 6px 16px;
+  border-radius: var(--r-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.copied-toast.show {
+  opacity: 1;
+}
+
+.mcp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s-16);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.mcp-card .mcp-name {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin-bottom: var(--s-8);
+}
+
+.mcp-card .mcp-desc {
+  font-size: 0.8125rem;
+  color: var(--c-text-2);
+  line-height: 1.6;
+}
+
+/* SECTION 7 - ROADMAP */
+.next-steps-list {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+}
+
+.next-steps-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-16);
+  padding: var(--s-16) 0;
+  border-bottom: 1px solid var(--c-border);
+  font-size: 1rem;
+  color: var(--c-ink);
+  line-height: 1.5;
+}
+
+.next-steps-list li:last-child {
+  border-bottom: none;
+}
+
+.step-status {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+}
+
+/* FOOTER */
+footer {
+  padding: var(--s-64) 0;
+  text-align: center;
+}
+
+footer .footer-brand {
+  font-size: 0.875rem;
+  color: var(--c-text-2);
+  margin-bottom: var(--s-16);
+}
+
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-24);
+  margin-bottom: var(--s-16);
+}
+
+footer .footer-links a {
+  color: var(--c-text-3);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: color var(--dur-fast);
+}
+
+footer .footer-links a:hover {
+  color: var(--c-ink);
+}
+
+footer .footer-built {
+  font-size: 0.75rem;
+  color: var(--c-text-3);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--c-surface); }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.2); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .section-landing {
+    padding: var(--s-64) 0;
+  }
+
+  .hero-inner {
+    padding: var(--s-64) 0 var(--s-48);
+  }
+
+  .built-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .growth-channels {
+    grid-template-columns: 1fr;
+  }
+
+  .examples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mcp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats-bar {
+    gap: var(--s-8);
+  }
+
+  .stat-glass {
+    min-width: 70px;
+    padding: var(--s-16);
+  }
+
+  .stat-glass .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .funnel-bar {
+    min-height: 56px;
+    padding: var(--s-12);
+    font-size: 0.6875rem;
+  }
+
+  .funnel-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+    padding: var(--s-12) var(--s-16);
+  }
+
+  .funnel-step-1 .funnel-bar,
+  .funnel-step-2 .funnel-bar,
+  .funnel-step-3 .funnel-bar,
+  .funnel-step-4 .funnel-bar,
+  .funnel-step-5 .funnel-bar {
+    max-width: 80px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg width="120" height="28" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="85" font-family="'Satoshi', sans-serif" font-weight="900" font-size="90" fill="#0008CF">cleo</text>
+        <text x="255" y="85" font-family="'Satoshi', sans-serif" font-weight="400" font-size="90" fill="#1A1A1A">LABS</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#product">Product</a></li>
+      <li><a href="#growth">Growth</a></li>
+      <li><a href="#funnel">Funnel</a></li>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#install">Install</a></li>
+    </ul>
+    <a href="https://github.com/Cleo-Labs-IA/skills_library" target="_blank" rel="noopener" class="nav-cta">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</nav>
+
+<!-- ====== SECTION 1 -- HERO ====== -->
+<section class="hero-section gc-peach">
+  <div class="container">
+    <div class="hero-inner">
+
+      <p class="t-label fade-in" style="margin-bottom: var(--s-24)">CLEO LABS &middot; MAY 2026</p>
+
+      <h1 class="t-display hero-title fade-in d1">skills_library</h1>
+      <p class="t-body hero-subtitle fade-in d2">The most complete open-source compliance skills library for AI agents. 28 skills that tell you exactly what you need to sell your product in any market.</p>
+
+      <!-- CTA buttons -->
+      <div class="hero-actions fade-in d3">
+        <a href="https://github.com/Cleo-Labs-IA/skills_library" target="_blank" rel="noopener" class="btn-primary">
+          View on GitHub &rarr;
+        </a>
+        <a href="#install" class="btn-outline">
+          Install in 30 seconds
+        </a>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="card-glass hero-stats-bar fade-in d4">
+        <div class="stat-glass">
+          <div class="stat-value" data-target="28">0</div>
+          <div class="stat-label">skills</div>
+        </div>
+        <div class="stat-glass">
+          <div class="stat-value" data-target="50" data-suffix="K+">0</div>
+          <div class="stat-label">words</div>
+        </div>
+        <div class="stat-glass">
+          <div class="stat-value" data-target="184">0</div>
+          <div class="stat-label">MCP refs</div>
+        </div>
+        <div class="stat-glass">
+          <div class="stat-value" data-target="0" data-prefix="" data-fixed="0">0</div>
+          <div class="stat-label">vague language</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====== SECTION 2 -- WHAT'S INSIDE ====== -->
+<section class="section-landing" id="product">
+  <div class="container">
+    <div class="fade-in">
+      <p class="t-label" style="margin-bottom: var(--s-16)">What we built</p>
+      <h2 class="t-h1">What's inside</h2>
+      <p class="t-body" style="max-width: 640px; margin-top: var(--s-16);">Every skill answers one question: what do I need to do to sell my product in this market?</p>
+    </div>
+
+    <!-- 3 summary cards -->
+    <div class="built-cards">
+      <div class="card-white fade-in d1">
+        <div class="built-card-icon">&#129514;</div>
+        <div class="built-card-number">28 skills</div>
+        <p class="built-card-desc">Cover the full compliance lifecycle of a physical product: from ingredient to shelf.</p>
+      </div>
+      <div class="card-white fade-in d2">
+        <div class="built-card-icon">&#127758;</div>
+        <div class="built-card-number">6 verticals</div>
+        <p class="built-card-desc">Cosmetics, food, electronics, textiles, toys, packaging.</p>
+      </div>
+      <div class="card-white fade-in d3">
+        <div class="built-card-icon">&#9889;</div>
+        <div class="built-card-number">Multi-agent</div>
+        <p class="built-card-desc">Parallel market scans, evidence collection, regulatory pipelines.</p>
+      </div>
+    </div>
+
+    <!-- All 28 skills grouped by tier -->
+
+    <!-- Product Core -->
+    <div class="tier-group fade-in">
+      <div class="tier-label">
+        <span class="tier-dot" style="background: var(--c-blue)"></span>
+        <span class="tier-name">Product Core</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip border-blue">
+          <div class="skill-name">product-compliance</div>
+          <div class="skill-desc">Check ingredients against 13 substance databases. Verdict per substance per jurisdiction.</div>
+        </div>
+        <div class="skill-chip border-blue">
+          <div class="skill-name">labeling-compliance</div>
+          <div class="skill-desc">Country-specific labeling rules: INCI, allergens, warnings, responsible person, CE/UKCA.</div>
+        </div>
+        <div class="skill-chip border-blue">
+          <div class="skill-name">market-entry-checklist</div>
+          <div class="skill-desc">Step-by-step checklist to enter a new market. Classify, regulate, test, label, certify, ship.</div>
+        </div>
+        <div class="skill-chip border-blue">
+          <div class="skill-name">substance-screening</div>
+          <div class="skill-desc">Deep ingredient screening: INCI to CAS to 13 databases to verdict with margin calculation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Market Intelligence -->
+    <div class="tier-group fade-in">
+      <div class="tier-label">
+        <span class="tier-dot" style="background: var(--c-mint)"></span>
+        <span class="tier-name">Market Intelligence</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip border-mint">
+          <div class="skill-name">regulatory-intelligence</div>
+          <div class="skill-desc">Monitor regulatory signals that could block your product from sale. Bans, recalls, deadlines.</div>
+        </div>
+        <div class="skill-chip border-mint">
+          <div class="skill-name">multi-jurisdiction-scan</div>
+          <div class="skill-desc">Parallel scan across all target markets. One agent per jurisdiction, color-coded verdicts.</div>
+        </div>
+        <div class="skill-chip border-mint">
+          <div class="skill-name">customs-and-trade</div>
+          <div class="skill-desc">HS classification, duty rates, landed cost, dual-use screening, sanctions check.</div>
+        </div>
+        <div class="skill-chip border-mint">
+          <div class="skill-name">regulatory-calendar</div>
+          <div class="skill-desc">Track every compliance deadline: enforcement dates, certificate expiry, renewal schedules.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action -->
+    <div class="tier-group fade-in">
+      <div class="tier-label">
+        <span class="tier-dot" style="background: var(--c-coral)"></span>
+        <span class="tier-name">Action</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip border-coral">
+          <div class="skill-name">compliance-audit-sprint</div>
+          <div class="skill-desc">Pre-launch compliance sprint. Category to market-ready in one session.</div>
+        </div>
+        <div class="skill-chip border-coral">
+          <div class="skill-name">compliance-remediation</div>
+          <div class="skill-desc">Fix compliance blockers: reformulate, relabel, certify. Actionable steps, not theory.</div>
+        </div>
+        <div class="skill-chip border-coral">
+          <div class="skill-name">evidence-blitz</div>
+          <div class="skill-desc">Gather all compliance evidence for certification or audit in parallel. Docs, proofs, certs.</div>
+        </div>
+        <div class="skill-chip border-coral">
+          <div class="skill-name">recall-response</div>
+          <div class="skill-desc">Product recall workflow from trigger to close-out. Notification deadlines per market.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deep Dives -->
+    <div class="tier-group fade-in">
+      <div class="tier-label">
+        <span class="tier-dot" style="background: var(--c-jaune)"></span>
+        <span class="tier-name">Deep Dives</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip border-jaune">
+          <div class="skill-name">packaging-compliance</div>
+          <div class="skill-desc">EPR registration, PPWR transition, recycling symbols, SUP restrictions, plastic tax.</div>
+        </div>
+        <div class="skill-chip border-jaune">
+          <div class="skill-name">testing-certification</div>
+          <div class="skill-desc">Map required tests per product per market. Lab selection, costs, timelines, renewals.</div>
+        </div>
+        <div class="skill-chip border-jaune">
+          <div class="skill-name">responsible-person</div>
+          <div class="skill-desc">Set up your EU RP, UK RP, US Agent, EAEU AR. Mandate letters, costs, obligations.</div>
+        </div>
+        <div class="skill-chip border-jaune">
+          <div class="skill-name">claims-substantiation</div>
+          <div class="skill-desc">Validate marketing claims against EU 655/2013, FDA, FTC, Green Claims Directive.</div>
+        </div>
+        <div class="skill-chip border-jaune">
+          <div class="skill-name">import-export-docs</div>
+          <div class="skill-desc">Generate trade documents: invoices, certificates of origin, DG declarations, Incoterms.</div>
+        </div>
+        <div class="skill-chip border-jaune">
+          <div class="skill-name">marketplace-compliance</div>
+          <div class="skill-desc">Amazon, Shopify, Walmart, Etsy, TikTok Shop compliance requirements.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verticals -->
+    <div class="tier-group fade-in">
+      <div class="tier-label">
+        <span class="tier-dot" style="background: var(--c-violet)"></span>
+        <span class="tier-name">Verticals</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip border-violet">
+          <div class="skill-name">cosmetics-compliance</div>
+          <div class="skill-desc">Full cosmetics compliance across 8 markets: EU, US, UK, Japan, Korea, China, Canada, ASEAN.</div>
+        </div>
+        <div class="skill-chip border-violet">
+          <div class="skill-name">food-compliance</div>
+          <div class="skill-desc">Food and beverage: General Food Law, FSMA, allergen declarations, novel foods, HACCP.</div>
+        </div>
+        <div class="skill-chip border-violet">
+          <div class="skill-name">electronics-compliance</div>
+          <div class="skill-desc">CE, FCC, UKCA, RoHS, WEEE, battery regulation, Cyber Resilience Act.</div>
+        </div>
+        <div class="skill-chip border-violet">
+          <div class="skill-name">textile-compliance</div>
+          <div class="skill-desc">REACH for textiles, PFAS, fiber labeling, flammability, OEKO-TEX, Digital Product Passport.</div>
+        </div>
+        <div class="skill-chip border-violet">
+          <div class="skill-name">toy-compliance</div>
+          <div class="skill-desc">EN 71 suite, CPSIA, ASTM F963, China CCC, age grading, chemical migration, phthalates.</div>
+        </div>
+        <div class="skill-chip border-violet">
+          <div class="skill-name">sustainability-compliance</div>
+          <div class="skill-desc">CSRD, CSDDD, EUDR, CBAM, EPR per country, ESPR, Green Claims Directive.</div>
+        </div>
+        <div class="skill-chip border-violet">
+          <div class="skill-name">product-safety-incident</div>
+          <div class="skill-desc">Safety incident from detection to closure. CPSC 24h, EU Safety Gate 10 days, risk matrix.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reference -->
+    <div class="tier-group fade-in">
+      <div class="tier-label">
+        <span class="tier-dot" style="background: rgba(26,26,26,0.3)"></span>
+        <span class="tier-name">Reference</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip border-ink">
+          <div class="skill-name">compliance-frameworks-ref</div>
+          <div class="skill-desc">Product regulation reference: EU 1223/2009, REACH, MoCRA, Prop 65, GPSR, EN 71, RoHS.</div>
+        </div>
+        <div class="skill-chip border-ink">
+          <div class="skill-name">compliance-mcp-tools</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SECTION 7 -- ROADMAP ====== -->
+<section class="section-landing" id="next">
+  <div class="container">
+    <div class="fade-in">
+      <p class="t-label" style="margin-bottom: var(--s-16)">What's next</p>
+      <h2 class="t-h1">Roadmap</h2>
+    </div>
+
+    <div class="card-warm fade-in d1" style="margin-top: var(--s-48); max-width: 700px;">
+      <ul class="next-steps-list">
+        <li>
+          <span class="step-status">&#9989;</span>
+          <span><strong>v3.0 &mdash; 28 skills shipped</strong></span>
+        </li>
+        <li>
+          <span class="step-status">&#128284;</span>
+          <span>Submit to Claude Code plugin registry</span>
+        </li>
+        <li>
+          <span class="step-status">&#128284;</span>
+          <span>First "Compliance in 30 seconds" campaign</span>
+        </li>
+        <li>
+          <span class="step-status">&#128284;</span>
+          <span>Lab partnerships (SGS, Eurofins)</span>
+        </li>
+        <li>
+          <span class="step-status">&#128284;</span>
+          <span>Compliance Academy &mdash; first guide</span>
+        </li>
+        <li>
+          <span class="step-status">&#128284;</span>
+          <span>Shopify app integration</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="container">
+    <p class="footer-brand">Cleo Labs &middot; Paris &middot; 2026</p>
+    <div class="footer-links">
+      <a href="https://github.com/Cleo-Labs-IA/skills_library" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://cleolabs.co" target="_blank" rel="noopener">cleolabs.co</a>
+    </div>
+    <p class="footer-built">Built with Claude Code</p>
+    <p style="font-size: 0.6875rem; color: var(--c-text-3); margin-top: var(--s-16); max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.5;">Compliance guidance, not legal advice. Regulatory data changes frequently. Always verify against official sources before making business decisions.</p>
+  </div>
+</footer>
+
+<!-- ====== SCRIPTS ====== -->
+<script>
+// Intersection Observer for fade-in
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.08,
+  rootMargin: '0px 0px -32px 0px'
+});
+
+document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+// Counter animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      if (el.dataset.counted) return;
+      el.dataset.counted = 'true';
+
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix !== undefined ? el.dataset.prefix : '';
+
+      // Special case for "0" stat
+      if (el.dataset.fixed === '0') {
+        el.textContent = '0';
+        return;
+      }
+
+      const duration = 1200;
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = prefix + current.toLocaleString('en-US') + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-value[data-target]').forEach(el => counterObserver.observe(el));
+
+// Click-to-copy install command
+function copyInstall(block) {
+  const text = 'git clone https://github.com/Cleo-Labs-IA/skills_library.git ~/.claude/skills/comply';
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = block.querySelector('.copied-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  });
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
